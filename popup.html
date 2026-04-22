@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Support</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div id="app" class="app" aria-live="polite">
+      <section id="page-setup" class="page page-setup hidden" aria-label="Meeting setup">
+        <div class="panel-field">
+          <label class="field grow">
+            <span class="field-label">Job Description</span>
+            <textarea id="job-description" rows="4" placeholder="Paste or type job description"></textarea>
+          </label>
+        </div>
+        <div class="panel-field">
+          <label class="field grow">
+            <span class="field-label">Resume</span>
+            <textarea id="resume" rows="4" placeholder="Paste or type resume"></textarea>
+          </label>
+        </div>
+        <div class="panel-field">
+          <label class="field">
+            <span class="field-label">Extra Prompt</span>
+            <textarea id="extra-prompt" rows="2" placeholder="Optional extra instructions"></textarea>
+          </label>
+        </div>
+        <p id="setup-error" class="error hidden" role="alert"></p>
+        <button type="button" id="btn-start" class="btn primary block">Start</button>
+        <details class="diag">
+          <summary>Transcript debug</summary>
+          <button type="button" id="btn-transcript-dump" class="btn secondary block diag-btn">Dump storage</button>
+          <pre id="transcript-diag-out" class="diag-out" aria-live="polite"></pre>
+        </details>
+      </section>
+    </div>
+    <script src="api-client.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

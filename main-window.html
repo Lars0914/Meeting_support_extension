@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meeting Support — Main</title>
+    <link rel="stylesheet" href="main-window.css" />
+  </head>
+  <body>
+    <div id="backdrop" class="backdrop" aria-hidden="true"></div>
+
+    <div id="floating-modal" class="floating-modal" role="dialog" aria-labelledby="header-title">
+      <header id="drag-handle" class="modal-top">
+        <div class="header-main">
+          <span id="header-title" class="header-title">Meeting support</span>
+          <p id="agent-status" class="agent-status hidden" role="status"></p>
+        </div>
+        <div class="window-actions">
+          <button type="button" id="btn-minimize" class="icon-btn" title="Minimize" aria-label="Minimize">−</button>
+          <button type="button" id="btn-close" class="icon-btn" title="Close" aria-label="Close">×</button>
+        </div>
+      </header>
+      <div class="main-body">
+        <div class="main-answer">
+          <span class="field-label">Answer</span>
+          <div id="main-answer-body" class="main-answer-body" tabindex="0">
+            <p class="muted">Your generated answer will appear here.</p>
+          </div>
+          <div class="answer-composer" data-no-drag>
+            <label class="field-label composer-label" for="user-meeting-question">Your question (meeting)</label>
+            <textarea
+              id="user-meeting-question"
+              class="composer-input"
+              rows="2"
+              placeholder="Type the recruiter’s question or your own question… Enter = send · Shift+Enter = new line"
+            ></textarea>
+            <button type="button" id="btn-ask-coach" class="btn-ask">Ask coach</button>
+          </div>
+        </div>
+        <aside class="main-sidebar" aria-label="Live transcript from meeting tab audio">
+          <span class="field-label sidebar-label">Live transcript</span>
+          <div class="sidebar-toolbar" data-no-drag>
+            <button type="button" id="btn-tab-transcribe" class="btn-sidebar">Listen (Meeting tab)</button>
+            <button type="button" id="btn-tab-transcribe-stop" class="btn-sidebar hidden" disabled>
+              Stop
+            </button>
+          </div>
+          <audio id="mse-tab-audio-sink" class="mse-audio-sink" autoplay playsinline></audio>
+          <p id="sidebar-status" class="sidebar-status muted">
+            Press “Listen (Meeting tab)” with Meet, Teams, or Zoom open. Tab audio only, not your mic.
+          </p>
+          <div id="sidebar-scroll" class="sidebar-scroll">
+            <ul id="sidebar-list" class="sidebar-list"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="api-client.js"></script>
+    <script src="main-window.js"></script>
+  </body>
+</html>
